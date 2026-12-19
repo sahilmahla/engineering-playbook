@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Encrypted backup template using Restic (Phase 10).
+# Copy to backup-local.sh, set RESTIC_REPOSITORY and RESTIC_PASSWORD_FILE (chmod 600),
+# and run manually or via a systemd user timer.
+#
+# First-time setup (after installing restic):
+#   export RESTIC_REPOSITORY="/path/to/external-drive/restic-repo"
+#   export RESTIC_PASSWORD_FILE="$HOME/.config/restic/password"
+#   restic init
+#
+# Always test restoring a file after creating a backup!
+
+: "${RESTIC_REPOSITORY:?Set RESTIC_REPOSITORY to your backup destination}"
+: "${RESTIC_PASSWORD_FILE:?Set RESTIC_PASSWORD_FILE to a chmod 600 password file}"
+
+if ! command -v restic >/dev/null 2>&1; then
+  echo "Error: restic is not installed (sudo pacman -S --needed restic  OR  mise use -g restic)" >&2
+  exit 1
+fi
+
+DRY_RUN="--dry-run"
+if [[ "${1:-}" == "--run" ]]; then
+  DRY_RUN=""
+fi
+
+echo "Backing up ~/Developer (excluding caches/node_modules/.venv)..."
+restic backup ${DRY_RUN:+"$DRY_RUN"} \
+  "$HOME/Developer" \
+  --exclude="**/node_modules" \
+  --exclude="**/.venv" \
+  --exclude="**/__pycache__" \
+  --exclude="**/.terraform" \
+  --exclude="**/dist" \
+  --exclude="**/build"
+
+if [[ -z "$DRY_RUN" ]]; then
+  echo "Checking repository integrity (subset)..."
+  restic check --read-data-subset=5%
+  echo "Pruning old snapshots (keep 7 daily, 4 weekly, 6 monthly)..."
+  restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune
+else
+  echo "Dry run complete. Re-run with --run to execute the real backup."
+fi

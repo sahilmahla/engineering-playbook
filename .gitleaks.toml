@@ -1,0 +1,11 @@
+title = "Engineering Playbook Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow intentional placeholder examples"
+paths = [
+  '''\.env\.example$''',
+  '''\.tfvars\.example$''',
+]
