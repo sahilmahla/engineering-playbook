@@ -21,7 +21,28 @@ review, secure, deploy, operate, and maintain software projects.
 
 ## Structure
 
-- AGENTS.md: universal agent operating instructions
-- *-POLICY.md: detailed engineering policies
-- skills/: reusable procedures
-- templates/: project and service templates
+- [docs/00-START-HERE.md](docs/00-START-HERE.md): complete operating manual (Phases 1–11), workstation audit, and first-project walkthrough
+- `AGENTS.md`: universal agent operating instructions
+- `*-POLICY.md`, `PRINCIPLES.md`, `AI-PROVIDERS.md`, `CLOUD-CATALOG.md`: engineering policies and registries
+- `skills/`: 14 reusable procedures (`SKILL.md`)
+- `templates/`: `project-template/` and `service-template/` (see [templates/README.md](templates/README.md))
+- `scripts/`: automation helpers (symlinked into `~/Developer/shared/scripts/`)
+
+## Quick commands
+
+```bash
+# Check workstation health
+~/Developer/shared/scripts/os-status.sh
+
+# Scaffold a new project
+~/Developer/shared/scripts/new-project.sh my-app --template project
+
+# Open a project workspace in Herdr (RAM-safe: lead + dev)
+~/Developer/shared/scripts/herdr-project.sh my-app
+
+# Create an isolated Git worktree
+~/Developer/shared/scripts/wt-new.sh feature/my-task main
+
+# Run local security + script checks
+~/Developer/shared/scripts/security-scan.sh .
+```

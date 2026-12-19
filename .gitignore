@@ -1,0 +1,33 @@
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Infrastructure state (never commit production or staging state)
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Local backups and caches
+*.bak
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+__pycache__/
+.venv/
+node_modules/
+dist/
+build/
+coverage/
